@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Craveygotchi</title>
+  <style>
+    body {
+      margin: 0;
+      background: #222 url('assets/cravey_bg.jpg') center/cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: sans-serif;
+    }
+    :root {
+      /* Outer case (the device shell PNG) */
+      --case-width: 660px;
+      --case-height: 1100px;
+      /* Inner screen (the Phaser gameplay area). Independent. */
+      --screen-width: 360px;
+      --screen-height: 440px;
+      /* Offset of the screen relative to the case center (px). */
+      --screen-offset-x: 0px;
+      --screen-offset-y: -25px;
+    }
+    #cravey-game {
+      position: relative;
+    }
+    #phaser-container {
+      position: relative;
+      width: var(--case-width);
+      height: var(--case-height);
+    }
+    #game-container {
+      position: absolute;
+      width: var(--screen-width);
+      height: var(--screen-height);
+      top: 50%;
+      left: 50%;
+      transform: translate(
+        calc(-50% + var(--screen-offset-x)),
+        calc(-50% + var(--screen-offset-y))
+      );
+      z-index: 1;
+    }
+    #game-container canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #case-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
+</head>
+<body>
+  <div id="cravey-game">
+    <div id="phaser-container">
+      <div id="game-container"></div>
+      <img id="case-overlay" src="assets/case.png" />
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
