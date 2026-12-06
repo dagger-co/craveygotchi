@@ -14,7 +14,8 @@ class MainScene extends Phaser.Scene {
       health: 100
     };
 
-    this.menuIcons = ['feed', 'play', 'clean', 'lights', 'medicine'];
+    // The medicine (pill) tool is off the menu: it did nothing. The four that remain are spaced evenly by the layout below, which works from this list's length. Was: ['feed', 'play', 'clean', 'lights', 'medicine']
+    this.menuIcons = ['feed', 'play', 'clean', 'lights'];
     this.submenuOptions = {
       feed: ['Slider', 'Chicken Rings', 'Mozzarella Sticks'],
       play: ['Play'],
