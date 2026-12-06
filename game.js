@@ -177,7 +177,8 @@ class MainScene extends Phaser.Scene {
 
     const w = this.sys.game.config.width; // 360
     const xOff = 52;
-    const space = (w - 2 * xOff) / (this.menuIcons.length - 1);
+    // The bar is shifted right by the bezel offset, so the row has to give that offset back twice to sit centred: the space to the right of the last tool then matches the space to the left of the first.
+    const space = (w - 2 * offsetX - 2 * xOff) / (this.menuIcons.length - 1);
 
     this.iconImages = this.menuIcons.map((key, i) => {
       return this.add.image(xOff + space * i, 30, key)
